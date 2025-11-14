@@ -4,13 +4,26 @@ let userPattern = [];
 let buttonColors = ["yellow", "red", "green", "blue"];
 let start = false
 
-$(document).keypress(function initializeStart() {
+const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+
+
+if(isMobile){
+  $("#level-title").text("Touch the screen to start");
+} else {
+  $("#level-title").text("Press any key to start")
+}
+
+function initializeStart() {
   if (!start) {
     $("#level-title").text("Level " + level);
     nextSequence();
     start = true;
   }
-})
+}
+
+$(document).keypress(initializeStart);
+$(document).on("touchstart", initializeStart);
+
 
 function playSequence() {
   let i = 0;
